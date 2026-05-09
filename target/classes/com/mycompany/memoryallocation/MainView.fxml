@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="model.MainController"
+            style="-fx-font-family: 'Segoe UI'; -fx-font-size: 11;">
+
+    <!-- TOP: setup bar -->
+    <top>
+        <VBox spacing="8"
+              style="-fx-border-color: #ddd; -fx-border-width: 0 0 2 0;
+                     -fx-background-color: #f5f5f5; -fx-padding: 10;">
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Total Memory (K):" style="-fx-font-weight: bold;"/>
+                <Spinner fx:id="totalMemorySpinner" prefWidth="110" editable="true"/>
+                <Button fx:id="initializeMemoryButton" text="Initialize Memory"
+                        style="-fx-padding: 5 14 5 14; -fx-font-size: 12;"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Strategy:" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="strategyComboBox" prefWidth="130"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Initial Holes panel -->
+            <HBox spacing="10" alignment="TOP_LEFT">
+                <VBox spacing="6"
+                      style="-fx-border-color: #bbb; -fx-border-radius: 4; -fx-padding: 8;"
+                      prefWidth="540">
+                    <Label text="Initial Memory Holes"
+                           style="-fx-font-weight: bold; -fx-font-size: 12;"/>
+                    <VBox fx:id="initialHolesContainer" spacing="4"/>
+                    <HBox spacing="8">
+                        <Button fx:id="addHoleButton" text="+ Add Hole"
+                                style="-fx-padding: 4 10 4 10;"/>
+                        <Button fx:id="applyHolesButton" text="Apply Holes"
+                                style="-fx-padding: 4 12 4 12; -fx-font-weight: bold;
+                                       -fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: main area -->
+    <center>
+        <HBox spacing="10" style="-fx-padding: 10;">
+
+            <!-- Left: process management -->
+            <VBox spacing="10" prefWidth="360"
+                  style="-fx-border-color: #ddd; -fx-border-radius: 3; -fx-padding: 10;">
+
+                <Label text="Process Management"
+                       style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+                <VBox spacing="7"
+                      style="-fx-border-color: #e0e0e0; -fx-border-radius: 3; -fx-padding: 8;">
+                    <Label text="Add New Process" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="5">
+                        <Label text="Process ID:"/>
+                        <TextField fx:id="processIdField" promptText="e.g. P1"
+                                   HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label text="Segments:" style="-fx-font-weight: bold;"/>
+                    <ScrollPane vbarPolicy="ALWAYS" fitToWidth="true" prefHeight="180"
+                                style="-fx-border-color: #ddd; -fx-border-radius: 3;">
+                        <VBox fx:id="segmentsInputContainer" spacing="6"
+                              style="-fx-padding: 5;"/>
+                    </ScrollPane>
+                    <Button fx:id="addSegmentButton" text="+ Add Segment"
+                            style="-fx-padding: 4 10 4 10;"/>
+                    <Button fx:id="allocateProcessButton" text="Allocate Process"
+                            style="-fx-padding: 7 10 7 10; -fx-font-weight: bold;
+                                   -fx-font-size: 12; -fx-background-color: #2196F3;
+                                   -fx-text-fill: white;"/>
+                </VBox>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-border-color: #e0e0e0; -fx-border-radius: 3; -fx-padding: 8;">
+                    <Label text="Allocated Processes" style="-fx-font-weight: bold;"/>
+                    <ListView fx:id="processListView" prefHeight="130" VBox.vgrow="ALWAYS"/>
+                    <Button fx:id="deallocateProcessButton" text="Deallocate Selected"
+                            style="-fx-padding: 5 10 5 10; -fx-background-color: #f44336;
+                                   -fx-text-fill: white;"/>
+                </VBox>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-border-color: #e0e0e0; -fx-border-radius: 3; -fx-padding: 8;">
+                    <Label text="Free Memory Holes" style="-fx-font-weight: bold;"/>
+                    <ListView fx:id="holesListView" prefHeight="120" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+
+            <!-- Right: visualisation + report -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+                <VBox spacing="5"
+                      style="-fx-border-color: #ddd; -fx-border-radius: 3; -fx-padding: 10;">
+                    <Label text="Memory Layout Visualisation"
+                           style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Canvas fx:id="memoryCanvas" width="750" height="150"/>
+                    <HBox spacing="18" style="-fx-padding: 4; -fx-font-size: 10;">
+                        <HBox spacing="4" alignment="CENTER_LEFT">
+                            <Rectangle width="18" height="18" fill="#BDBDBD"
+                                       stroke="black" strokeWidth="1"/>
+                            <Label text="Pre-occupied"/>
+                        </HBox>
+                        <HBox spacing="4" alignment="CENTER_LEFT">
+                            <Rectangle width="18" height="18" fill="#E0E0E0"
+                                       stroke="#999999" strokeWidth="1"/>
+                            <Label text="Free Hole"/>
+                        </HBox>
+                        <HBox spacing="4" alignment="CENTER_LEFT">
+                            <Rectangle width="18" height="18" fill="#FF6B6B"
+                                       stroke="black" strokeWidth="1"/>
+                            <Label text="Allocated Segment"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-border-color: #ddd; -fx-border-radius: 3; -fx-padding: 10;">
+                    <Label text="Memory State Report and Segment Tables"
+                           style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <TextArea fx:id="reportTextArea" wrapText="false" editable="false"
+                              VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: 'Courier New'; -fx-font-size: 10;"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- BOTTOM: status bar -->
+    <bottom>
+        <HBox style="-fx-border-color: #ddd; -fx-border-width: 2 0 0 0;
+                     -fx-background-color: #f5f5f5; -fx-padding: 5 10;">
+            <Label text="Memory Allocation System - First-Fit and Best-Fit | CSE 335s"
+                   style="-fx-font-size: 10;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

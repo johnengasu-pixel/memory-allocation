@@ -1,0 +1,10 @@
+model\MainController$SegmentInput.class
+model\MainController.class
+model\MemoryHole.class
+module-info.class
+model\MemoryManager.class
+model\MainController$HoleInput.class
+model\Segment.class
+model\Process.class
+com\mycompany\memoryallocation\App.class
+model\MemoryManager$AllocationStrategy.class
